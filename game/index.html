@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadowbrook Garden — a tiny gardening game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>Meadowbrook Garden</h1>
+      <p class="tagline">Plant, water, harvest — one season at a time.</p>
+    </div>
+    <div class="topstats" role="status">
+      <div class="stat"><span class="stat-label">Day</span><span id="stat-day" class="stat-value">1</span></div>
+      <div class="stat"><span class="stat-label">Season</span><span id="stat-season" class="stat-value">Spring</span></div>
+      <div class="stat"><span class="stat-label">Weather</span><span id="stat-weather" class="stat-value">Sunny</span></div>
+      <div class="stat"><span class="stat-label">Coins</span><span id="stat-coins" class="stat-value">24</span></div>
+      <div class="stat"><span class="stat-label">Harvests</span><span id="stat-harvests" class="stat-value">0</span></div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="garden-panel" aria-label="Garden beds">
+      <div class="panel-head">
+        <h2>Your garden</h2>
+        <p id="hint">Click a bed to use the tool in hand. Keys: 1–4 seeds, W can, H basket, Space end day.</p>
+      </div>
+      <p id="watered-count" role="status"></p>
+      <canvas id="garden" width="760" height="500" tabindex="0" aria-label="Garden beds canvas"></canvas>
+      <div id="bed-tip" hidden></div>
+      <div id="daylog" aria-live="polite"></div>
+    </section>
+
+    <aside id="side">
+      <section class="card" id="hand-card" aria-label="Tool in hand">
+        <h2>In hand</h2>
+        <div id="hand-slot">
+          <span id="hand-icon" aria-hidden="true"></span>
+          <div><div id="hand-name">Watering can</div><div id="hand-desc">Click a bed to water it. Watered crops grow overnight.</div></div>
+        </div>
+        <div id="toolbelt" role="toolbar" aria-label="Tools">
+          <button class="tool" data-tool="can" title="Watering can (W)">Can</button>
+          <button class="tool" data-tool="plant" title="Plant seeds (P)">Seeds</button>
+          <button class="tool" data-tool="harvest" title="Harvest basket (H)">Basket</button>
+        </div>
+        <div id="seed-picker" aria-label="Choose a seed to plant"></div>
+      </section>
+
+      <section class="card" id="inventory-card" aria-label="Seed and harvest inventory">
+        <h2>Seed &amp; harvest inventory</h2>
+        <table id="inventory">
+          <thead><tr><th>Crop</th><th>Seeds</th><th>Harvested</th><th>Sells for</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="sell-all" class="primary">Sell all harvest</button>
+      </section>
+
+      <section class="card" id="calendar-card" aria-label="Season calendar">
+        <h2>Season calendar</h2>
+        <div id="calendar"></div>
+        <p id="season-note"></p>
+      </section>
+
+      <section class="card" id="shop-card" aria-label="Seed shop">
+        <h2>Seed shop</h2>
+        <div id="shop"></div>
+        <button id="end-day" class="primary big">End day</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <p>Meadowbrook Garden — an original game made for make.fun. Keyboard: arrows move between beds, Enter uses the tool, 1–4 pick a seed, W watering can, H harvest basket, S sell, Space end day.</p>
+  </footer>
+
+  <div id="year-end" hidden role="dialog" aria-label="Year complete">
+    <div id="year-end-card">
+      <h2 id="year-end-title">Year complete!</h2>
+      <p id="year-end-stats"></p>
+      <p>The beds are cleared and a fresh year begins. Your coins stay with you.</p>
+      <button id="new-year" class="primary big">Start a new year</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
